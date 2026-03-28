@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Wireframe — Detalle Producto</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{background:#d0d0d0;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:40px 16px;font-family:Arial,Helvetica,sans-serif;}
+    .phone{width:360px;min-height:780px;background:#f5f5f5;border-radius:36px;overflow:hidden;border:3px solid #777;display:flex;flex-direction:column;position:relative;}
+
+    .wf-h1{font-size:20px;font-weight:700;color:#333;line-height:1.2;}
+    .wf-h2{font-size:12px;font-weight:700;color:#333;}
+    .wf-body{font-size:11px;color:#888;line-height:1.5;}
+    .wf-price{font-size:20px;font-weight:700;color:#555;}
+    .wf-tag{font-size:8px;font-weight:600;color:#666;background:#e8e8e8;border:1px solid #ccc;border-radius:4px;padding:2px 6px;}
+    .wf-sec-lbl{font-size:9px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+
+    /* Image header */
+    .img-header{width:100%;height:240px;background:#e0e0e0;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;}
+    .img-lbl{position:absolute;bottom:8px;right:12px;background:#999;border-radius:4px;padding:3px 8px;font-size:8px;font-weight:600;color:#fff;display:flex;align-items:center;gap:3px;}
+    .back-float{position:absolute;top:14px;left:16px;width:36px;height:36px;background:rgba(255,255,255,.6);border-radius:10px;display:flex;align-items:center;justify-content:center;}
+    .fav-float{position:absolute;top:14px;right:16px;width:36px;height:36px;background:rgba(255,255,255,.6);border-radius:10px;display:flex;align-items:center;justify-content:center;}
+
+    /* Card */
+    .detail-card{background:#f5f5f5;border-radius:28px 28px 0 0;margin-top:-28px;padding:22px 20px;flex:1;display:flex;flex-direction:column;z-index:5;}
+    .tags-row{display:flex;gap:6px;margin-bottom:12px;}
+    .title-price{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+
+    /* Info grid */
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+    .info-item{background:#fff;border:1.5px solid #ccc;border-radius:12px;padding:10px;display:flex;align-items:center;gap:8px;}
+    .info-icon-box{width:28px;height:28px;background:#e0e0e0;border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+    .info-label{font-size:10px;font-weight:700;color:#444;}
+
+    /* Custom rows */
+    .custom-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #ddd;}
+    .custom-row-label{font-size:12px;font-weight:600;color:#333;}
+    .opts{display:flex;gap:6px;}
+    .opt{height:26px;border:1.5px solid #ccc;border-radius:8px;background:#fff;display:flex;align-items:center;padding:0 10px;font-size:10px;font-weight:600;color:#888;}
+    .opt.active{background:#555;border-color:#555;color:#fff;}
+
+    /* CTA */
+    .bottom-bar{margin-top:auto;padding:16px 0 10px;}
+    .add-btn{width:100%;height:52px;background:#555;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:10px;}
+    .add-btn-label{font-size:13px;font-weight:700;color:#fff;letter-spacing:0.5px;}
+  </style>
+</head>
+<body>
+<div class="phone">
+  <!-- Full image header -->
+  <div class="img-header">
+    <svg width="110" height="88" viewBox="0 0 110 88" fill="none">
+      <rect x="1" y="1" width="108" height="86" rx="4" stroke="#bbb" stroke-width="2"/>
+      <circle cx="32" cy="28" r="10" stroke="#bbb" stroke-width="2"/>
+      <polyline points="1,87 32,46 52,64 74,36 109,87" stroke="#bbb" stroke-width="2"/>
+    </svg>
+    <div class="img-lbl">
+      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      Product Image
+    </div>
+    <div class="back-float"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg></div>
+    <div class="fav-float"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+  </div>
+
+  <div class="detail-card">
+    <!-- Tags -->
+    <div class="tags-row">
+      <span class="wf-tag">Label Tag</span>
+      <span class="wf-tag">Label Tag</span>
+    </div>
+
+    <!-- Title + price -->
+    <div class="title-price">
+      <div>
+        <div class="wf-h1">Product Name</div>
+        <div class="wf-h1" style="font-size:16px;color:#555;">Subtitle / Variant</div>
+      </div>
+      <div class="wf-price">$0.00</div>
+    </div>
+
+    <!-- Description -->
+    <div class="wf-body" style="margin-bottom:20px;">"Product description goes here. A short, descriptive sentence about the item, ingredients, and what makes it special."</div>
+
+    <!-- Info section -->
+    <div class="wf-sec-lbl">Product Info</div>
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round"><path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <div class="info-label">Attribute</div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
+        <div class="info-label">Attribute</div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg></div>
+        <div class="info-label">Attribute</div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div class="info-label">Attribute</div>
+      </div>
+    </div>
+
+    <!-- Customize section -->
+    <div class="wf-sec-lbl">Customize</div>
+    <div class="custom-row">
+      <div class="custom-row-label">Option Label</div>
+      <div class="opts">
+        <div class="opt">Option A</div>
+        <div class="opt active">Option B</div>
+      </div>
+    </div>
+    <div class="custom-row">
+      <div class="custom-row-label">Option Label</div>
+      <div class="opts">
+        <div class="opt">Option A</div>
+        <div class="opt active">Option B</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="bottom-bar">
+      <div class="add-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="add-btn-label">Order via AI Chat</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

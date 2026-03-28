@@ -1,0 +1,99 @@
+/* ============================================================
+   PRALINE — Design Tokens
+   Manual de Marca · Sistema de Diseño v1.0
+   ============================================================ */
+
+:root {
+  /* ── Paleta de Color ─────────────────────────────────────── */
+  --color-primary:      #565243;   /* Verde Praliné  → Header / Botones */
+  --color-primary-dark: #3e3b30;   /* Variante oscura de primario */
+  --color-primary-light:#716d5c;   /* Variante clara de primario  */
+
+  --color-bg:           #EFE3D6;   /* Crema suave    → Fondo de pantalla */
+  --color-bg-alt:       #f9f1e9;   /* Fondo alterno (cards, paneles) */
+  --color-surface:      #fff9f4;   /* Superficie elevada */
+
+  --color-accent-rose:  #A27572;   /* Rosa viejo     → Acentos */
+  --color-accent-green: #A9B5A2;   /* Verde claro    → Acentos secundarios */
+
+  --color-text:         #5A3A2E;   /* Marrón café    → Texto principal */
+  --color-text-muted:   #8a6555;   /* Texto secundario / placeholders */
+  --color-text-inverse: #FDFAF7;   /* Texto sobre fondos oscuros */
+
+  --color-border:       #d8c8b8;   /* Borde neutro */
+  --color-divider:      #e5d6c8;   /* Divisores sutiles */
+
+  --color-success:      #A9B5A2;   /* Éxito → usa acento verde */
+  --color-error:        #A27572;   /* Error → usa acento rosa */
+
+  /* ── Tipografía ──────────────────────────────────────────── */
+  --font-serif:    'Playfair Display', 'Georgia', serif;
+  --font-sans:     'Inter', 'Helvetica Neue', 'Arial', sans-serif;
+
+  /* Tamaños de fuente (escala modular 1.25) */
+  --text-xs:   0.75rem;    /*  12px */
+  --text-sm:   0.875rem;   /*  14px */
+  --text-base: 1rem;       /*  16px */
+  --text-md:   1.125rem;   /*  18px */
+  --text-lg:   1.25rem;    /*  20px */
+  --text-xl:   1.563rem;   /*  25px */
+  --text-2xl:  1.953rem;   /*  31px */
+  --text-3xl:  2.441rem;   /*  39px */
+  --text-4xl:  3.052rem;   /*  49px */
+
+  /* Pesos */
+  --font-weight-regular: 400;
+  --font-weight-medium:  500;
+  --font-weight-semibold:600;
+  --font-weight-bold:    700;
+
+  /* Interlineado */
+  --leading-tight:  1.25;
+  --leading-normal: 1.5;
+  --leading-loose:  1.75;
+
+  /* ── Bordes ──────────────────────────────────────────────── */
+  --radius-sm:   8px;
+  --radius-md:   16px;
+  --radius-lg:   20px;   /* bordes muy redondeados — uso principal */
+  --radius-xl:   28px;
+  --radius-full: 9999px; /* píldoras / avatares */
+
+  --border-width: 1.5px;
+  --border-style: solid;
+  --border:       var(--border-width) var(--border-style) var(--color-border);
+
+  /* ── Espaciado (base 4px) ────────────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ── Sombras ─────────────────────────────────────────────── */
+  --shadow-xs: 0 1px 3px rgba(90, 58, 46, 0.06);
+  --shadow-sm: 0 2px 8px rgba(90, 58, 46, 0.10);
+  --shadow-md: 0 4px 16px rgba(90, 58, 46, 0.13);
+  --shadow-lg: 0 8px 30px rgba(90, 58, 46, 0.16);
+
+  /* ── Transiciones ────────────────────────────────────────── */
+  --transition-fast:   150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow:   400ms ease;
+
+  /* ── Z-index ─────────────────────────────────────────────── */
+  --z-base:    0;
+  --z-above:   10;
+  --z-overlay: 100;
+  --z-modal:   200;
+  --z-toast:   300;
+
+  /* ── Layout ──────────────────────────────────────────────── */
+  --container-max: 1200px;
+  --header-h:      72px;
+}

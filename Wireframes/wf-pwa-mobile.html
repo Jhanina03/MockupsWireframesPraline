@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Wireframe — Home PWA</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{background:#d0d0d0;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:40px 16px;font-family:Arial,Helvetica,sans-serif;}
+    .phone{width:360px;min-height:780px;background:#f5f5f5;border-radius:36px;overflow:hidden;border:3px solid #777;display:flex;flex-direction:column;position:relative;}
+    .sbar{height:26px;background:#f5f5f5;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #ddd;}
+
+    /* WF Typography */
+    .wf-h1{font-size:18px;font-weight:700;color:#eee;letter-spacing:3px;text-align:center;}
+    .wf-h2{font-size:12px;font-weight:700;color:#333;}
+    .wf-h3{font-size:10px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:1px;}
+    .wf-body{font-size:10px;color:#888;}
+    .wf-caption{font-size:8px;color:#aaa;text-transform:uppercase;letter-spacing:0.5px;}
+    .wf-price{font-size:13px;font-weight:700;color:#555;}
+    .wf-tag{font-size:8px;font-weight:600;color:#666;background:#e8e8e8;border:1px solid #ccc;border-radius:4px;padding:2px 6px;}
+    .wf-link{font-size:10px;color:#888;font-weight:600;}
+
+    /* Header */
+    .app-header{background:#555;padding:14px 18px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;}
+    .header-row{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+    .h-loc{font-size:10px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:4px;}
+    .search-wrap{background:#555;padding:0 18px 12px;}
+    .search-bar{background:#f5f5f5;border:1.5px solid #ddd;border-radius:8px;height:36px;display:flex;align-items:center;padding:0 12px;gap:8px;}
+
+    .screen{flex:1;overflow-y:auto;padding-bottom:78px;scrollbar-width:none;}
+    .screen::-webkit-scrollbar{display:none;}
+    .sec{padding:14px 16px 0;}
+    .gap{height:14px;}
+
+    /* Category chips */
+    .sec-label-txt{font-size:9px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;}
+    .cat-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;}
+    .cat-row::-webkit-scrollbar{display:none;}
+    .cat-box{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:52px;}
+    .cat-ic{width:52px;height:52px;background:#e0e0e0;border:1.5px solid #bbb;border-radius:12px;display:flex;align-items:center;justify-content:center;}
+    .cat-box.on .cat-ic{background:#777;border-color:#777;}
+    .cat-lbl-txt{font-size:8px;font-weight:600;color:#aaa;text-align:center;}
+    .cat-box.on .cat-lbl-txt{color:#555;font-weight:700;}
+
+    /* AI section */
+    .ai-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+    .ai-badge{background:#888;color:#fff;font-size:8px;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:4px;}
+    .ai-badge-dot{width:5px;height:5px;border-radius:50%;background:#ddd;}
+
+    /* Horizontal cards */
+    .ai-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;}
+    .ai-row::-webkit-scrollbar{display:none;}
+    .ai-card{min-width:140px;background:#fff;border:1.5px solid #ccc;border-radius:12px;overflow:hidden;flex-shrink:0;}
+    .ai-img-box{height:90px;background:#e0e0e0;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #ddd;position:relative;}
+    .ai-caption{position:absolute;bottom:5px;left:6px;background:#888;color:#fff;font-size:7px;font-weight:600;padding:2px 6px;border-radius:3px;}
+    .ai-body{padding:8px 10px;display:flex;flex-direction:column;gap:4px;}
+
+    /* Product list */
+    .prod-list{display:flex;flex-direction:column;gap:8px;}
+    .prod-card{background:#fff;border:1.5px solid #ccc;border-radius:12px;padding:10px;display:flex;align-items:center;gap:10px;}
+    .prod-img-box{width:46px;height:46px;background:#e0e0e0;border:1.5px solid #bbb;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+    .prod-info{flex:1;}
+    .prod-tags{display:flex;gap:4px;margin-top:4px;}
+
+    /* FAB */
+    .fab{position:absolute;bottom:82px;left:50%;transform:translateX(-50%);background:#555;border-radius:10px;padding:11px 18px;z-index:50;display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;}
+    .fab-lbl{font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:0.5px;}
+
+    /* Tab bar */
+    .tab-bar{position:absolute;bottom:0;left:0;right:0;height:72px;background:#fff;border-top:2px solid #ccc;display:flex;align-items:center;justify-content:space-around;padding:0 8px 10px;}
+    .tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 14px;border-radius:8px;}
+    .tab.active{background:#e8e8e8;}
+    .tab-lbl{font-size:8px;font-weight:600;color:#bbb;text-transform:uppercase;letter-spacing:0.5px;}
+    .tab.active .tab-lbl{color:#555;}
+  </style>
+</head>
+<body>
+<div class="phone">
+  <div class="sbar">
+    <span style="font-size:11px;color:#666;font-weight:700;">22:48</span>
+    <div style="display:flex;gap:5px;align-items:center;">
+      <svg width="14" height="12" viewBox="0 0 24 18" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round"><path d="M1 4s5-4 11-4 11 4 11 4"/><path d="M5 8s3-3 7-3 7 3 7 3"/><path d="M9 12s1.5-1.5 3-1.5 3 1.5 3 1.5"/><circle cx="12" cy="16" r="1" fill="#999"/></svg>
+      <svg width="16" height="10" viewBox="0 0 24 14" fill="none" stroke="#999" stroke-width="1.8"><rect x="1" y="1" width="18" height="12" rx="2"/><line x1="22" y1="4" x2="22" y2="10" stroke-linecap="round" stroke-width="2.5"/><rect x="3" y="3" width="12" height="8" rx="1" fill="#ccc" stroke="none"/></svg>
+    </div>
+  </div>
+
+  <div class="app-header">
+    <div class="header-row">
+      <div class="h-loc"><svg width="10" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-linecap="round"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>Location Name</div>
+      <div style="display:flex;flex-direction:column;gap:4px;"><div style="width:18px;height:2px;background:rgba(255,255,255,.5);border-radius:1px;"></div><div style="width:14px;height:2px;background:rgba(255,255,255,.5);border-radius:1px;"></div><div style="width:18px;height:2px;background:rgba(255,255,255,.5);border-radius:1px;"></div></div>
+    </div>
+    <div class="wf-h1">App Title</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.4);letter-spacing:2px;">SUBTITLE / CATEGORY</div>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-bar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span style="font-size:11px;color:#aaa;font-style:italic;">Search placeholder...</span>
+    </div>
+  </div>
+
+  <div class="screen">
+    <div class="sec">
+      <!-- Categories -->
+      <div class="sec-label-txt">Category Label</div>
+      <div class="cat-row">
+        <div class="cat-box on"><div class="cat-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg></div><div class="cat-lbl-txt">Category</div></div>
+        <div class="cat-box"><div class="cat-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="1"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div class="cat-lbl-txt">Category</div></div>
+        <div class="cat-box"><div class="cat-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.8" stroke-linecap="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><line x1="2" y1="21" x2="22" y2="21"/><path d="M7 8v2M12 8v2M17 8v2"/></svg></div><div class="cat-lbl-txt">Category</div></div>
+        <div class="cat-box"><div class="cat-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72"/></svg></div><div class="cat-lbl-txt">Category</div></div>
+        <div class="cat-box"><div class="cat-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.8" stroke-linecap="round"><path d="M8 2h8l1 10H7L8 2z"/><path d="M7 12c0 5 2.2 9 5 9s5-4 5-9"/></svg></div><div class="cat-lbl-txt">Category</div></div>
+        <div class="cat-box"><div class="cat-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.8" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="cat-lbl-txt">Category</div></div>
+      </div>
+    </div>
+
+    <!-- AI Recommendations -->
+    <div class="sec">
+      <div class="gap"></div>
+      <div class="ai-head">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="ai-badge"><div class="ai-badge-dot"></div>AI Label</div>
+          <span class="wf-h2">Section Title</span>
+        </div>
+        <span class="wf-link">See all →</span>
+      </div>
+      <div class="ai-row">
+        <div class="ai-card">
+          <div class="ai-img-box"><svg width="52" height="42" viewBox="0 0 50 40" fill="none"><rect x="1" y="1" width="48" height="38" rx="4" stroke="#bbb" stroke-width="1.5"/><circle cx="15" cy="13" r="5" stroke="#bbb" stroke-width="1.5"/><polyline points="1,39 15,20 25,30 35,17 49,39" stroke="#bbb" stroke-width="1.5"/></svg><span class="ai-caption">Context tag</span></div>
+          <div class="ai-body"><div class="wf-h2">Item Name</div><div class="wf-body">Description text</div><div class="wf-price">$0.00</div></div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-img-box"><svg width="52" height="42" viewBox="0 0 50 40" fill="none"><rect x="1" y="1" width="48" height="38" rx="4" stroke="#bbb" stroke-width="1.5"/><circle cx="15" cy="13" r="5" stroke="#bbb" stroke-width="1.5"/><polyline points="1,39 15,20 25,30 35,17 49,39" stroke="#bbb" stroke-width="1.5"/></svg><span class="ai-caption">Context tag</span></div>
+          <div class="ai-body"><div class="wf-h2">Item Name</div><div class="wf-body">Description text</div><div class="wf-price">$0.00</div></div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-img-box"><svg width="52" height="42" viewBox="0 0 50 40" fill="none"><rect x="1" y="1" width="48" height="38" rx="4" stroke="#bbb" stroke-width="1.5"/><circle cx="15" cy="13" r="5" stroke="#bbb" stroke-width="1.5"/><polyline points="1,39 15,20 25,30 35,17 49,39" stroke="#bbb" stroke-width="1.5"/></svg><span class="ai-caption">Context tag</span></div>
+          <div class="ai-body"><div class="wf-h2">Item Name</div><div class="wf-body">Description text</div><div class="wf-price">$0.00</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popular -->
+    <div class="sec">
+      <div class="gap"></div>
+      <div style="font-size:9px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Section Label</div>
+      <div class="prod-list">
+        <div class="prod-card">
+          <div class="prod-img-box"><svg width="26" height="21" viewBox="0 0 50 40" fill="none"><rect x="1" y="1" width="48" height="38" rx="4" stroke="#bbb" stroke-width="1.5"/><circle cx="15" cy="13" r="5" stroke="#bbb" stroke-width="1.5"/><polyline points="1,39 15,20 25,30 35,17 49,39" stroke="#bbb" stroke-width="1.5"/></svg></div>
+          <div class="prod-info"><div class="wf-h2">Item Name</div><div class="wf-body">Short description</div><div class="prod-tags"><span class="wf-tag">Tag</span><span class="wf-tag">Tag</span></div></div>
+          <div class="wf-price">$0.00</div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-box"><svg width="26" height="21" viewBox="0 0 50 40" fill="none"><rect x="1" y="1" width="48" height="38" rx="4" stroke="#bbb" stroke-width="1.5"/><circle cx="15" cy="13" r="5" stroke="#bbb" stroke-width="1.5"/><polyline points="1,39 15,20 25,30 35,17 49,39" stroke="#bbb" stroke-width="1.5"/></svg></div>
+          <div class="prod-info"><div class="wf-h2">Item Name</div><div class="wf-body">Short description</div><div class="prod-tags"><span class="wf-tag">Tag</span></div></div>
+          <div class="wf-price">$0.00</div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-box"><svg width="26" height="21" viewBox="0 0 50 40" fill="none"><rect x="1" y="1" width="48" height="38" rx="4" stroke="#bbb" stroke-width="1.5"/><circle cx="15" cy="13" r="5" stroke="#bbb" stroke-width="1.5"/><polyline points="1,39 15,20 25,30 35,17 49,39" stroke="#bbb" stroke-width="1.5"/></svg></div>
+          <div class="prod-info"><div class="wf-h2">Item Name</div><div class="wf-body">Short description</div><div class="prod-tags"><span class="wf-tag">Tag</span></div></div>
+          <div class="wf-price">$0.00</div>
+        </div>
+      </div>
+      <div class="gap"></div>
+    </div>
+  </div>
+
+  <!-- FAB -->
+  <div class="fab">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span class="fab-lbl">Floating Action</span>
+  </div>
+
+  <!-- Tab bar -->
+  <nav class="tab-bar">
+    <div class="tab active">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span class="tab-lbl" style="color:#555;">Home</span>
+    </div>
+    <div class="tab">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.8" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span class="tab-lbl">Menu</span>
+    </div>
+    <div class="tab">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="tab-lbl">Orders</span>
+    </div>
+  </nav>
+</div>
+</body>
+</html>
