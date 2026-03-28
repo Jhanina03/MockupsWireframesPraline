@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praliné Coffee House — Detalle de Producto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:#2b2823;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:32px 16px;font-family:'Inter',sans-serif;}
+
+    .phone{width:390px;min-height:844px;background:var(--color-bg);border-radius:50px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #1a1814,0 0 0 12px #2f2d27,0 40px 80px rgba(0,0,0,.6);display:flex;flex-direction:column;}
+    .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#1a1814;border-radius:0 0 20px 20px;z-index:100;}
+
+    /* FULL IMAGE HEADER */
+    .img-header {
+      width: 100%;
+      height: 380px;
+      background: linear-gradient(155deg, #e8d5c0, #d4bba0);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 100px;
+    }
+    .back-btn {
+      position: absolute;
+      top: 52px;
+      left: 20px;
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.3);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      z-index: 10;
+    }
+    .back-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: #333;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* CARD CONTENT OVERLAP */
+    .detail-card {
+      background: var(--color-bg);
+      border-radius: 40px 40px 0 0;
+      margin-top: -40px;
+      padding: 30px 24px;
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+
+    .d-tags {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .d-tag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(169,181,162,.2);
+      color: #5a7055;
+    }
+
+    .d-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .d-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--color-text);
+      line-height: 1.2;
+    }
+    .d-price {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .d-desc {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    /* INGREDIENTS / INFO */
+    .sec-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--color-text);
+      margin-bottom: 12px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .info-item {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .info-icon {
+      font-size: 18px;
+    }
+    .info-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    /* CUSTOMIZATION */
+    .custom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .custom-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+    .custom-options {
+      display: flex;
+      gap: 8px;
+    }
+    .opt-btn {
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+    }
+    .opt-btn.active {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #fff;
+    }
+
+    /* BOTTOM BAR */
+    .bottom-bar {
+      margin-top: auto;
+      padding: 20px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .add-btn {
+      flex: 1;
+      height: 56px;
+      background: var(--color-primary);
+      border: none;
+      border-radius: 20px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(86,82,67,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .add-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+<div class="phone">
+  <div class="notch"></div>
+  
+  <div class="img-header">
+    <a href="mockup-menu.html" class="back-btn">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </a>
+    ☕
+  </div>
+  
+  <div class="detail-card">
+    <div class="d-tags">
+      <div class="d-tag">Más Pedido</div>
+      <div class="d-tag" style="background:rgba(86,82,67,.1); color:var(--color-primary);">Especialidad</div>
+    </div>
+    
+    <div class="d-header">
+      <div class="d-title">Latte de<br>Avellana</div>
+      <div class="d-price">$3.80</div>
+    </div>
+    
+    <div class="d-desc">
+      Nuestro clásico espresso doble combinado perfectamente con leche de avena texturizada y un toque de nuestro sirope artesanal de avellanas tostadas. Un equilibrio perfecto entre fuerte y dulce.
+    </div>
+
+    <div class="sec-title">Información</div>
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-icon">🔥</div>
+        <div class="info-text">Caliente</div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🌱</div>
+        <div class="info-text">Vegan Opt.</div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🥛</div>
+        <div class="info-text">Oat Milk</div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">⚡</div>
+        <div class="info-text">Medio Cafeína</div>
+      </div>
+    </div>
+
+    <div class="sec-title">Personalizar</div>
+    <div class="custom-row">
+      <div class="custom-label">Tamaño</div>
+      <div class="custom-options">
+        <div class="opt-btn">12 oz</div>
+        <div class="opt-btn active">16 oz</div>
+      </div>
+    </div>
+    <div class="custom-row">
+      <div class="custom-label">Temperatura</div>
+      <div class="custom-options">
+        <div class="opt-btn">Normal</div>
+        <div class="opt-btn active">Extra Caliente</div>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <a href="mockup-chat-ia.html" class="add-btn">
+        Pedir por Chat con IA
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+      </a>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

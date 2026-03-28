@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+  <title>KHAPIY — Confirmar Pedido</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="tokens.css"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{background:#2b2823;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:32px 16px;font-family:'Inter',sans-serif;}
+
+    .phone{width:390px;min-height:844px;background:var(--color-bg);border-radius:50px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #1a1814,0 0 0 12px #2f2d27,0 40px 80px rgba(0,0,0,.6);display:flex;flex-direction:column;}
+    .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#1a1814;border-radius:0 0 20px 20px;z-index:100;}
+
+    .screen{display:flex;flex-direction:column;height:100%;min-height:844px;}
+
+    /* HEADER */
+    .conf-header{
+      background:var(--color-primary);
+      padding:52px 20px 18px;
+      display:flex;align-items:center;gap:12px;
+      flex-shrink:0;
+    }
+    .back-btn{
+      width:36px;height:36px;background:rgba(255,249,244,.12);border-radius:12px;
+      display:flex;align-items:center;justify-content:center;
+      border:none;cursor:pointer;text-decoration:none;flex-shrink:0;
+    }
+    .back-btn svg{width:16px;height:16px;stroke:#FDFAF7;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+    .header-title{
+      font-family:'Playfair Display',serif;
+      font-size:18px;font-weight:700;color:#FDFAF7;
+    }
+    .header-step{
+      margin-left:auto;
+      background:rgba(255,249,244,.12);
+      border-radius:20px;padding:4px 12px;
+      font-size:10px;font-weight:600;
+      color:rgba(255,249,244,.7);letter-spacing:.06em;
+    }
+
+    /* AI SUMMARY BANNER */
+    .ai-summary{
+      margin:16px 20px 0;
+      background:linear-gradient(135deg,#DCDCCA 0%,#d4d0be 100%);
+      border-radius:20px;
+      padding:16px 18px;
+      position:relative;overflow:hidden;
+    }
+    .ai-summary::after{
+      content:'✦';
+      position:absolute;right:14px;top:50%;transform:translateY(-50%);
+      font-size:40px;opacity:.12;
+      color:var(--color-primary);
+    }
+    .ai-label{
+      display:flex;align-items:center;gap:6px;
+      font-size:9px;font-weight:700;
+      letter-spacing:.1em;text-transform:uppercase;
+      color:var(--color-text-muted);margin-bottom:8px;
+    }
+    .ai-label-dot{width:5px;height:5px;border-radius:50%;background:var(--color-primary);animation:pulseDot 2s infinite;}
+    @keyframes pulseDot{0%,100%{opacity:1;}50%{opacity:.4;}}
+    .ai-quote{
+      font-family:'Playfair Display',serif;
+      font-size:14px;font-weight:400;font-style:italic;
+      color:var(--color-text);line-height:1.5;
+      max-width:85%;
+    }
+    .ai-quote strong{font-style:normal;font-weight:700;color:var(--color-primary);}
+
+    /* SCROLL CONTENT */
+    .scroll-content{flex:1;overflow-y:auto;padding:16px 20px 0;scrollbar-width:none;}
+    .scroll-content::-webkit-scrollbar{display:none;}
+
+    /* SECTION TITLE */
+    .sec-title{
+      font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--color-text-muted);margin-bottom:12px;
+      display:flex;align-items:center;gap:8px;
+    }
+    .sec-title::after{content:'';flex:1;height:1px;background:var(--color-divider);}
+
+    /* ORDER ITEMS */
+    .order-items{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+
+    .order-item{
+      background:var(--color-surface);
+      border:1.5px solid var(--color-border);
+      border-radius:20px;
+      padding:14px;
+      display:flex;align-items:center;gap:12px;
+    }
+    .item-icon{
+      width:52px;height:52px;
+      background:var(--color-bg-alt);
+      border-radius:16px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:26px;flex-shrink:0;
+    }
+    .item-info{flex:1;}
+    .item-name{
+      font-family:'Playfair Display',serif;
+      font-size:14px;font-weight:700;color:var(--color-text);
+    }
+    .item-detail{font-size:10px;color:var(--color-text-muted);margin-top:2px;}
+    .item-tags{display:flex;gap:4px;margin-top:5px;}
+    .itag{font-size:8px;font-weight:600;padding:2px 7px;border-radius:20px;}
+    .itag-g{background:rgba(169,181,162,.25);color:#5a7055;}
+    .itag-p{background:rgba(86,82,67,.12);color:var(--color-primary);}
+    .item-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+    .item-price{font-size:16px;font-weight:700;color:var(--color-primary);}
+    .qty-wrap{
+      display:flex;align-items:center;gap:6px;
+      background:var(--color-bg);border:1px solid var(--color-border);
+      border-radius:12px;padding:3px;
+    }
+    .qty-btn{
+      width:22px;height:22px;
+      background:var(--color-primary);border-radius:8px;border:none;
+      color:#fff;font-size:14px;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;line-height:1;
+    }
+    .qty-num{font-size:13px;font-weight:700;color:var(--color-text);min-width:16px;text-align:center;}
+
+    /* NOTA EXTRA */
+    .note-wrap{
+      background:var(--color-surface);
+      border:1.5px solid var(--color-border);
+      border-radius:20px;padding:12px 14px;margin-bottom:20px;
+    }
+    .note-label{font-size:10px;font-weight:600;color:var(--color-text-muted);margin-bottom:8px;}
+    .note-input{
+      width:100%;background:transparent;border:none;outline:none;
+      font-family:'Inter',sans-serif;font-size:12px;color:var(--color-text);
+      resize:none;height:36px;
+    }
+    .note-input::placeholder{color:var(--color-text-muted);}
+
+    /* RESUMEN PRECIO */
+    .price-summary{
+      background:var(--color-surface);
+      border:1.5px solid var(--color-border);
+      border-radius:20px;padding:14px 16px;margin-bottom:16px;
+    }
+    .price-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;}
+    .price-row-label{font-size:12px;color:var(--color-text-muted);}
+    .price-row-val{font-size:12px;font-weight:600;color:var(--color-text);}
+    .price-divider{height:1px;background:var(--color-divider);margin:8px 0;}
+    .price-total-label{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--color-text);}
+    .price-total-val{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--color-primary);}
+
+    /* BOTTOM FIXED */
+    .bottom-fixed{padding:12px 20px 36px;background:var(--color-bg);border-top:1px solid var(--color-divider);flex-shrink:0;}
+
+    /* Aviso legal */
+    .legal-note{
+      display:flex;align-items:flex-start;gap:6px;
+      background:rgba(169,181,162,.15);
+      border:1px solid rgba(169,181,162,.3);
+      border-radius:14px;padding:8px 12px;
+      margin-bottom:12px;
+    }
+    .legal-icon{font-size:12px;flex-shrink:0;margin-top:1px;}
+    .legal-text{font-size:9.5px;color:var(--color-text-muted);line-height:1.4;}
+    .legal-text strong{color:var(--color-text);font-weight:600;}
+
+    /* Botón confirmar */
+    .btn-confirm{
+      width:100%;
+      background:#565243;color:#FDFAF7;
+      border:none;border-radius:20px;
+      padding:18px;
+      font-family:'Inter',sans-serif;
+      font-size:15px;font-weight:700;
+      letter-spacing:.04em;
+      cursor:pointer;
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      box-shadow:0 6px 24px rgba(86,82,67,.4);
+      transition:transform .15s,box-shadow .15s;
+      text-decoration:none;
+    }
+    .btn-confirm:active{transform:scale(.97);}
+    .btn-confirm svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+
+    /* SUCCESS OVERLAY */
+    .success-overlay{
+      position:absolute;inset:0;z-index:200;
+      background:rgba(239,227,214,.97);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:16px;padding:40px;
+      opacity:0;pointer-events:none;
+      transition:opacity .4s ease;
+    }
+    .success-overlay.show{opacity:1;pointer-events:all;}
+    .success-icon{
+      width:90px;height:90px;
+      background:var(--color-primary);
+      border-radius:28px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:40px;
+      box-shadow:0 12px 40px rgba(86,82,67,.4);
+      animation:successPop .5s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes successPop{from{transform:scale(0);}to{transform:scale(1);}}
+    .success-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--color-primary);text-align:center;}
+    .success-msg{font-size:13px;color:var(--color-text-muted);text-align:center;line-height:1.6;max-width:260px;}
+    .success-estimated{
+      background:var(--color-primary);color:#fff;
+      border-radius:20px;padding:10px 24px;
+      font-size:13px;font-weight:600;
+      text-align:center;
+    }
+    .success-sub{font-size:11px;opacity:.7;margin-top:2px;}
+    .btn-back-home{
+      background:transparent;border:1.5px solid var(--color-border);
+      border-radius:20px;padding:12px 32px;
+      font-family:'Inter',sans-serif;font-size:13px;font-weight:500;
+      color:var(--color-text-muted);cursor:pointer;
+      text-decoration:none;margin-top:8px;display:inline-block;
+    }
+  </style>
+</head>
+<body>
+<div class="phone">
+  <div class="notch"></div>
+
+  <!-- SUCCESS OVERLAY -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-icon">✓</div>
+    <div class="success-title">¡Pedido Enviado!</div>
+    <div class="success-msg">Tu pedido está siendo preparado con todo el cuidado de Praliné Coffee House.</div>
+    <div class="success-estimated">
+      ⏱ Tiempo estimado: 8 minutos
+      <div class="success-sub">Mesa 04 · #PED-0048</div>
+    </div>
+    <a href="mockup-splash.html" class="btn-back-home">Volver al inicio</a>
+  </div>
+
+  <div class="screen">
+
+    <!-- HEADER -->
+    <div class="conf-header">
+      <a href="mockup-chat-ia.html" class="back-btn">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <div class="header-title">Confirmar Pedido</div>
+      <div class="header-step">Paso 3/3</div>
+    </div>
+
+    <!-- AI SUMMARY -->
+    <div class="ai-summary">
+      <div class="ai-label"><div class="ai-label-dot"></div>KHAPIY entendió:</div>
+      <div class="ai-quote">
+        "He anotado para ti: <strong>1 Latte de Avellana</strong> con leche de avena y <strong>1 Galleta de Praliné</strong> al chocolate 🍪"
+      </div>
+    </div>
+
+    <!-- SCROLL CONTENT -->
+    <div class="scroll-content">
+
+      <!-- ITEMS -->
+      <div style="height:16px;"></div>
+      <div class="sec-title">Tu pedido</div>
+      <div class="order-items">
+
+        <div class="order-item">
+          <div class="item-icon">☕</div>
+          <div class="item-info">
+            <div class="item-name">Latte de Avellana</div>
+            <div class="item-detail">Espresso doble · leche de avena · sirope</div>
+            <div class="item-tags">
+              <span class="itag itag-g">Oat Milk</span>
+              <span class="itag itag-p">Sin azúcar</span>
+            </div>
+          </div>
+          <div class="item-right">
+            <div class="item-price">$3.80</div>
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-num">1</span>
+              <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-item">
+          <div class="item-icon">🍪</div>
+          <div class="item-info">
+            <div class="item-name">Galleta Praliné</div>
+            <div class="item-detail">Chocolate 70% · avellana caramelizada</div>
+            <div class="item-tags">
+              <span class="itag itag-g">Artesanal</span>
+            </div>
+          </div>
+          <div class="item-right">
+            <div class="item-price">$1.80</div>
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-num">1</span>
+              <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- NOTA DE IA -->
+      <div class="sec-title">Notas de la IA</div>
+      <div class="note-wrap" style="background: rgba(86,82,67,.05); display: flex; flex-direction: column; gap: 8px;">
+        <div class="note-label" style="display: flex; align-items: center; gap: 6px; color: var(--color-primary); margin-bottom:0;">
+          <div class="ai-label-dot" style="width:6px;height:6px;border-radius:50%;background:var(--color-primary);animation:pulseDot 2s infinite;"></div> KHAPIY detectó estas preferencias:
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <span class="itag itag-p" style="padding: 4px 10px; font-size: 10px;">Sin azúcar</span>
+          <span class="itag itag-p" style="padding: 4px 10px; font-size: 10px;">Sin nuez</span>
+          <span class="itag itag-g" style="padding: 4px 10px; font-size: 10px;">Extra caliente</span>
+        </div>
+        <div style="font-size: 9px; color: var(--color-text-muted); margin-top: 4px; font-style: italic;">Basado en tu conversación en el chat.</div>
+      </div>
+
+      <!-- PRECIOS -->
+      <div class="sec-title">Resumen</div>
+      <div class="price-summary">
+        <div class="price-row">
+          <span class="price-row-label">Subtotal</span>
+          <span class="price-row-val">$5.60</span>
+        </div>
+        <div class="price-row">
+          <span class="price-row-label">IVA 12%</span>
+          <span class="price-row-val">$0.67</span>
+        </div>
+        <div class="price-row">
+          <span class="price-row-label">Servicio</span>
+          <span class="price-row-val">$0.00</span>
+        </div>
+        <div class="price-divider"></div>
+        <div class="price-row">
+          <span class="price-total-label">Total</span>
+          <span class="price-total-val">$6.27</span>
+        </div>
+      </div>
+      <!-- METODO DE PAGO -->
+      <div class="sec-title">Método de pago</div>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;">
+        <label style="display:flex; align-items:center; gap:10px; background:var(--color-surface); padding:12px; border-radius:16px; border:1.5px solid var(--color-primary); cursor:pointer;">
+          <input type="radio" name="payment" checked style="accent-color:var(--color-primary); width:16px; height:16px;">
+          <span style="font-size:13px; font-weight:600; color:var(--color-text); flex:1;">Transferencia / QR</span>
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--color-primary);"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><rect x="7" y="7" width="3" height="3"></rect><rect x="14" y="7" width="3" height="3"></rect><rect x="7" y="14" width="3" height="3"></rect><rect x="14" y="14" width="3" height="3"></rect></svg>
+        </label>
+        <label style="display:flex; align-items:center; gap:10px; background:var(--color-surface); padding:12px; border-radius:16px; border:1.5px solid var(--color-border); cursor:pointer;">
+          <input type="radio" name="payment" style="accent-color:var(--color-primary); width:16px; height:16px;">
+          <span style="font-size:13px; font-weight:600; color:var(--color-text); flex:1;">Efectivo en caja</span>
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--color-text-muted);"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
+        </label>
+      </div>
+
+      <!-- QR CODE PARA TRANSFERENCIA -->
+      <div id="qr-section" style="background:#fff; border-radius:20px; padding:20px; text-align:center; margin-bottom:20px;">
+        <div style="font-size:11px; font-weight:700; color:#333; margin-bottom:12px; text-transform:uppercase; letter-spacing:0.05em;">Escanea para pagar $6.27</div>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=PagoPraline627" alt="QR Code" style="width:120px; height:120px; margin-bottom:8px;">
+        <div style="font-size:10px; color:#666; font-weight:600;">Banco Pichincha - Cta Corriente 28181</div>
+        <div style="font-size:10px; color:#666;">Praliné Coffee House CI: 1792828282001</div>
+      </div>
+
+      <div style="height:8px;"></div>
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="bottom-fixed">
+      <!-- Aviso legal LOPDP -->
+      <div class="legal-note">
+        <span class="legal-icon">🔒</span>
+        <span class="legal-text"><strong>Privacidad protegida.</strong> Tus datos están protegidos bajo la <strong>LOPDP Ecuador</strong> (Ley Orgánica de Protección de Datos Personales). Solo procesamos tu pedido.</span>
+      </div>
+
+      <!-- Botón confirmar -->
+      <button class="btn-confirm" onclick="confirmOrder()">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Confirmar y enviar a cocina
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function changeQty(btn, delta){
+    const wrap=btn.closest('.qty-wrap');
+    const numEl=wrap.querySelector('.qty-num');
+    let n=parseInt(numEl.textContent)+delta;
+    if(n<1) n=1; if(n>9) n=9;
+    numEl.textContent=n;
+  }
+
+  function confirmOrder(){
+    const overlay=document.getElementById('successOverlay');
+    overlay.classList.add('show');
+    // Vibrate if supported
+    if(navigator.vibrate) navigator.vibrate([100,50,100]);
+  }
+
+  // Handle payment method switch
+  document.querySelectorAll('input[name="payment"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      // Toggle styles
+      document.querySelectorAll('input[name="payment"]').forEach(r => {
+        r.closest('label').style.borderColor = r.checked ? 'var(--color-primary)' : 'var(--color-border)';
+        r.closest('label').querySelector('svg').style.color = r.checked ? 'var(--color-primary)' : 'var(--color-text-muted)';
+      });
+      // Toggle QR visibility
+      const qrSection = document.getElementById('qr-section');
+      if(this.nextElementSibling.textContent.includes('Transferencia')) {
+        qrSection.style.display = 'block';
+      } else {
+        qrSection.style.display = 'none';
+      }
+    });
+  });
+</script>
+</body>
+</html>

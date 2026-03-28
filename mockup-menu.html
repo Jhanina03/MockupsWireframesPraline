@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praliné Coffee House — Menú</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:#2b2823;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:32px 16px;font-family:'Inter',sans-serif;}
+
+    .phone{width:390px;min-height:844px;background:var(--color-bg);border-radius:50px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #1a1814,0 0 0 12px #2f2d27,0 40px 80px rgba(0,0,0,.6);display:flex;flex-direction:column;}
+    .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#1a1814;border-radius:0 0 20px 20px;z-index:100;}
+
+    .screen{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:90px;scrollbar-width:none;}
+    .screen::-webkit-scrollbar{display:none;}
+
+    /* HEADER */
+    .app-header{background:var(--color-primary);padding:52px 24px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;}
+    .header-top{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+    .h-loc{display:flex;align-items:center;gap:4px;font-size:11px;color:rgba(255,249,244,.6);font-weight:500;}
+    .h-menu{width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;}
+    .brand{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;letter-spacing:.14em;color:#FDFAF7;text-align:center;}
+    .brand em{font-style:italic;font-weight:400;color:var(--color-accent-green);}
+    .brand-sub{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,249,244,.45);}
+
+    /* SEARCH */
+    .search-wrap{background:var(--color-primary);padding:0 20px 18px;}
+    .search-bar{background:rgba(255,249,244,.11);border:1px solid rgba(255,249,244,.16);border-radius:20px;padding:10px 16px;display:flex;align-items:center;gap:8px;color:rgba(255,249,244,.65);font-size:13px;}
+
+    /* CATEGORIES & MENU */
+    .sec{padding:18px 20px 0;}
+    .menu-cat-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* PRODUCT LIST */
+    .prod-list{display:flex;flex-direction:column;gap:9px;}
+    .prod-card{background:var(--color-surface);border:1.5px solid var(--color-border);border-radius:20px;padding:11px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:box-shadow .2s;}
+    .prod-card:hover{box-shadow:var(--shadow-md);}
+    .prod-em{width:52px;height:52px;background:#f2ece3;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+    .prod-info{flex:1;}
+    .prod-name{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--color-text);}
+    .prod-det{font-size:10px;color:var(--color-text-muted);margin-top:4px;line-height:1.3;}
+    .prod-tags{display:flex;gap:4px;margin-top:6px;}
+    .tag{font-size:8px;font-weight:600;padding:2px 6px;border-radius:20px;}
+    .tg{background:rgba(169,181,162,.3);color:#5a7055;}
+    .tr{background:rgba(162,117,114,.2);color:#8c5452;}
+    .prod-r{display:flex;flex-direction:column;align-items:flex-end;gap:5px;}
+    .prod-price{font-size:15px;font-weight:700;color:var(--color-primary);}
+
+    /* TAB BAR */
+    .tab-bar{position:absolute;bottom:0;left:0;right:0;height:82px;background:rgba(255,249,244,.95);backdrop-filter:blur(12px);border-top:1px solid var(--color-border);display:flex;align-items:center;justify-content:space-around;padding:0 8px 14px;z-index:40;}
+    .tab{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:5px 10px;border-radius:14px; text-decoration: none;}
+    .tab.on{background:rgba(86,82,67,.1);}
+    .tab svg{width:22px;height:22px;stroke:var(--color-text-muted);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+    .tab.on svg{stroke:var(--color-primary);}
+    .tab span{font-size:9px;font-weight:500;color:var(--color-text-muted);}
+    .tab.on span{color:var(--color-primary);font-weight:700;}
+    .tab-wrap{position:relative;}
+    .tab-dot{position:absolute;top:-2px;right:-2px;width:7px;height:7px;background:var(--color-accent-rose);border-radius:50%;border:1.5px solid white;}
+
+    .gap{height:18px;}
+  </style>
+</head>
+<body>
+<div class="phone">
+  <div class="notch"></div>
+  <div class="screen">
+
+    <!-- HEADER -->
+    <div class="app-header">
+      <div class="header-top">
+        <div class="h-loc">
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          Ambato, Ecuador
+        </div>
+        <div class="h-menu">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </div>
+      </div>
+      <div class="brand">PRALIN<em>É</em></div>
+      <div class="brand-sub">Coffee House · Specialty</div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-wrap">
+      <div class="search-bar">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Buscar en el menú...
+      </div>
+    </div>
+
+    <!-- MAIN MENU LISTING -->
+    <div class="sec">
+      <div class="menu-cat-title">☕ Nuestro Café</div>
+      <div class="prod-list">
+        <div class="prod-card" onclick="window.location.href='mockup-order-confirm.html'">
+          <div class="prod-em">☕</div>
+          <div class="prod-info">
+            <div class="prod-name">Espresso Doble</div>
+            <div class="prod-det">Origen único · Huila, Colombia</div>
+            <div class="prod-tags"><span class="tag tg">Single Origin</span><span class="tag tr">Más Pedido</span></div>
+          </div>
+          <div class="prod-r"><span class="prod-price">$2.80</span></div>
+        </div>
+        <div class="prod-card" onclick="window.location.href='mockup-order-confirm.html'">
+          <div class="prod-em">🥛</div>
+          <div class="prod-info">
+            <div class="prod-name">Latte de Avellana</div>
+            <div class="prod-det">Espresso doble · leche de avena · sirope artesanal</div>
+            <div class="prod-tags"><span class="tag tg">Oat Milk</span></div>
+          </div>
+          <div class="prod-r"><span class="prod-price">$3.80</span></div>
+        </div>
+        <div class="prod-card" onclick="window.location.href='mockup-order-confirm.html'">
+          <div class="prod-em">🥤</div>
+          <div class="prod-info">
+            <div class="prod-name">Cold Brew Caramel</div>
+            <div class="prod-det">18h infusión · caramelo salado de la casa</div>
+            <div class="prod-tags"><span class="tag tr">Edición Limitada</span></div>
+          </div>
+          <div class="prod-r"><span class="prod-price">$4.50</span></div>
+        </div>
+      </div>
+
+      <div class="gap"></div>
+
+      <div class="menu-cat-title">🥐 Pastelería Fresca</div>
+      <div class="prod-list">
+        <div class="prod-card" onclick="window.location.href='mockup-order-confirm.html'">
+          <div class="prod-em">🥐</div>
+          <div class="prod-info">
+            <div class="prod-name">Croissant Praliné</div>
+            <div class="prod-det">Hojaldre de mantequilla · relleno de crema de praliné</div>
+          </div>
+          <div class="prod-r"><span class="prod-price">$2.50</span></div>
+        </div>
+        <div class="prod-card" onclick="window.location.href='mockup-order-confirm.html'">
+          <div class="prod-em">🍪</div>
+          <div class="prod-info">
+            <div class="prod-name">Galleta Praliné</div>
+            <div class="prod-det">Chocolate 70% · avellana caramelizada crujiente</div>
+            <div class="prod-tags"><span class="tag tg">Artesanal</span></div>
+          </div>
+          <div class="prod-r"><span class="prod-price">$1.80</span></div>
+        </div>
+        <div class="prod-card" onclick="window.location.href='mockup-order-confirm.html'">
+          <div class="prod-em">🍰</div>
+          <div class="prod-info">
+            <div class="prod-name">Tarta Rosa</div>
+            <div class="prod-det">Mousse de frambuesa fresca · crema chantilly</div>
+          </div>
+          <div class="prod-r"><span class="prod-price">$3.20</span></div>
+        </div>
+      </div>
+      
+      <div class="gap"></div>
+
+      <div class="menu-cat-title">🍵 Bebidas Especiales</div>
+      <div class="prod-list">
+        <div class="prod-card" onclick="window.location.href='mockup-order-confirm.html'">
+          <div class="prod-em">🍵</div>
+          <div class="prod-info">
+            <div class="prod-name">Matcha Latte</div>
+            <div class="prod-det">Grado ceremonial · leche de avena · miel de agave</div>
+          </div>
+          <div class="prod-r"><span class="prod-price">$4.20</span></div>
+        </div>
+      </div>
+      
+      <div class="gap"></div>
+      <div class="gap"></div>
+
+    </div>
+  </div>
+
+  <!-- TAB BAR -->
+  <nav class="tab-bar">
+    <a href="mockup-pwa-mobile.html" class="tab">
+      <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="mockup-menu.html" class="tab on">
+      <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span>Menú</span>
+    </a>
+    <a href="#" class="tab">
+      <div class="tab-wrap">
+        <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <div class="tab-dot"></div>
+      </div>
+      <span>Pedidos</span>
+    </a>
+  </nav>
+</div>
+</body>
+</html>

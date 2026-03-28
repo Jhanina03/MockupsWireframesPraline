@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praliné Coffee House — PWA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:#2b2823;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:32px 16px;font-family:'Inter',sans-serif;}
+
+    .phone{width:390px;min-height:844px;background:var(--color-bg);border-radius:50px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #1a1814,0 0 0 12px #2f2d27,0 40px 80px rgba(0,0,0,.6);display:flex;flex-direction:column;}
+    .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#1a1814;border-radius:0 0 20px 20px;z-index:100;}
+
+    .screen{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:90px;scrollbar-width:none;}
+    .screen::-webkit-scrollbar{display:none;}
+
+    /* HEADER */
+    .app-header{background:var(--color-primary);padding:52px 24px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;}
+    .header-top{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+    .h-loc{display:flex;align-items:center;gap:4px;font-size:11px;color:rgba(255,249,244,.6);font-weight:500;}
+    .h-menu{width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;}
+    .brand{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;letter-spacing:.14em;color:#FDFAF7;text-align:center;}
+    .brand em{font-style:italic;font-weight:400;color:var(--color-accent-green);}
+    .brand-sub{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,249,244,.45);}
+
+    /* SEARCH */
+    .search-wrap{background:var(--color-primary);padding:0 20px 18px;}
+    .search-bar{background:rgba(255,249,244,.11);border:1px solid rgba(255,249,244,.16);border-radius:20px;padding:10px 16px;display:flex;align-items:center;gap:8px;color:rgba(255,249,244,.65);font-size:13px;}
+
+
+
+    /* CATEGORIES */
+    .sec{padding:18px 20px 0;}
+    .sec-label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-muted);margin-bottom:12px;}
+    .cat-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;}
+    .cat-row::-webkit-scrollbar{display:none;}
+    .cat{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;min-width:60px;}
+    .cat-ic{width:56px;height:56px;background:var(--color-surface);border:1.5px solid var(--color-border);border-radius:20px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+    .cat-ic svg{width:24px;height:24px;stroke:var(--color-primary);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+    .cat.on .cat-ic{background:var(--color-primary);border-color:var(--color-primary);}
+    .cat.on .cat-ic svg{stroke:#fff;}
+    .cat-lbl{font-size:9.5px;font-weight:500;color:var(--color-text-muted);}
+    .cat.on .cat-lbl{color:var(--color-primary);font-weight:700;}
+
+    /* AI */
+    .ai-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+    .ai-badge{display:flex;align-items:center;gap:4px;background:linear-gradient(135deg,#565243,#3e3b30);border-radius:20px;padding:3px 10px 3px 6px;font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;}
+    .ai-dot{width:6px;height:6px;border-radius:50%;background:var(--color-accent-green);animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.6;transform:scale(1.3);}}
+    .ai-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--color-text);margin-left:6px;}
+    .see-all{font-size:11px;font-weight:600;color:var(--color-accent-rose);}
+    .ai-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;}
+    .ai-row::-webkit-scrollbar{display:none;}
+
+    .ai-card{min-width:155px;background:#DCDCCA;border-radius:20px;overflow:hidden;flex-shrink:0;cursor:pointer;transition:transform .2s,box-shadow .2s;}
+    .ai-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+    .ai-img{height:105px;display:flex;align-items:center;justify-content:center;font-size:46px;position:relative;}
+    .ai-tag{position:absolute;bottom:6px;left:6px;background:rgba(86,82,67,.82);color:#fff;font-size:8px;font-weight:600;padding:2px 7px;border-radius:20px;}
+    .ai-body{padding:9px 12px 11px;}
+    .ai-name{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--color-text);margin-bottom:2px;}
+    .ai-desc{font-size:9px;color:var(--color-text-muted);line-height:1.4;margin-bottom:7px;}
+    .ai-ft{display:flex;align-items:center;justify-content:space-between;}
+    .ai-price{font-size:14px;font-weight:700;color:var(--color-primary);}
+
+
+    /* PRODUCT LIST */
+    .prod-list{display:flex;flex-direction:column;gap:9px;}
+    .prod-card{background:var(--color-surface);border:1.5px solid var(--color-border);border-radius:20px;padding:11px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:box-shadow .2s;}
+    .prod-card:hover{box-shadow:var(--shadow-md);}
+    .prod-em{width:52px;height:52px;background:#f2ece3;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+    .prod-info{flex:1;}
+    .prod-name{font-family:'Playfair Display',serif;font-size:12.5px;font-weight:700;color:var(--color-text);}
+    .prod-det{font-size:9.5px;color:var(--color-text-muted);margin-top:2px;}
+    .prod-tags{display:flex;gap:4px;margin-top:4px;}
+    .tag{font-size:8px;font-weight:600;padding:2px 6px;border-radius:20px;}
+    .tg{background:rgba(169,181,162,.3);color:#5a7055;}
+    .tr{background:rgba(162,117,114,.2);color:#8c5452;}
+    .prod-r{display:flex;flex-direction:column;align-items:flex-end;gap:5px;}
+    .prod-price{font-size:14px;font-weight:700;color:var(--color-primary);}
+
+
+    /* FAB */
+    .fab-area{position:absolute;bottom:82px;left:0;right:0;display:flex;justify-content:center;z-index:50;}
+    .fab{background:#565243;color:#fff;border:none;border-radius:20px;padding:12px 20px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 4px 20px rgba(86,82,67,.45);animation:fbounce 3s ease-in-out infinite;}
+    @keyframes fbounce{0%,100%{transform:translateY(0);box-shadow:0 4px 20px rgba(86,82,67,.45);}50%{transform:translateY(-3px);box-shadow:0 8px 28px rgba(86,82,67,.55);}}
+    .fab-ic{width:20px;height:20px;background:linear-gradient(135deg,#A9B5A2,#A27572);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;}
+
+    /* TAB BAR */
+    .tab-bar{position:absolute;bottom:0;left:0;right:0;height:82px;background:rgba(255,249,244,.95);backdrop-filter:blur(12px);border-top:1px solid var(--color-border);display:flex;align-items:center;justify-content:space-around;padding:0 8px 14px;z-index:40;}
+    .tab{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:5px 10px;border-radius:14px;}
+    .tab.on{background:rgba(86,82,67,.1);}
+    .tab svg{width:22px;height:22px;stroke:var(--color-text-muted);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+    .tab.on svg{stroke:var(--color-primary);}
+    .tab span{font-size:9px;font-weight:500;color:var(--color-text-muted);}
+    .tab.on span{color:var(--color-primary);font-weight:700;}
+    .tab-wrap{position:relative;}
+    .tab-dot{position:absolute;top:-2px;right:-2px;width:7px;height:7px;background:var(--color-accent-rose);border-radius:50%;border:1.5px solid white;}
+
+    .gap{height:18px;}
+  </style>
+</head>
+<body>
+<div class="phone">
+  <div class="notch"></div>
+  <div class="screen">
+
+    <!-- HEADER -->
+    <div class="app-header">
+      <div class="header-top">
+        <div class="h-loc">
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          Ambato, Ecuador
+        </div>
+        <div class="h-menu">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </div>
+      </div>
+      <div class="brand">PRALIN<em>É</em></div>
+      <div class="brand-sub">Coffee House · Specialty</div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-wrap">
+      <div class="search-bar">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Buscar bebidas, pasteles...
+      </div>
+    </div>
+
+    <!-- CATEGORÍAS -->
+    <div class="sec">
+      <div class="sec-label">Menú</div>
+      <div class="cat-row">
+        <div class="cat on">
+          <div class="cat-ic">
+            <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          </div>
+          <span class="cat-lbl">Café</span>
+        </div>
+        <div class="cat">
+          <div class="cat-ic">
+            <svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+          </div>
+          <span class="cat-lbl">Brunch</span>
+        </div>
+        <div class="cat">
+          <div class="cat-ic">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2 1 2 1"/><line x1="2" y1="21" x2="22" y2="21"/><path d="M7 8v2"/><path d="M12 8v2"/><path d="M17 8v2"/></svg>
+          </div>
+          <span class="cat-lbl">Pasteles</span>
+        </div>
+        <div class="cat">
+          <div class="cat-ic">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+          </div>
+          <span class="cat-lbl">Galletas</span>
+        </div>
+        <div class="cat">
+          <div class="cat-ic">
+            <svg viewBox="0 0 24 24"><path d="M8 2h8l1 10H7L8 2z"/><path d="M7 12c0 4.97 2.24 9 5 9s5-4.03 5-9"/><line x1="6" y1="6" x2="18" y2="6"/></svg>
+          </div>
+          <span class="cat-lbl">Frías</span>
+        </div>
+        <div class="cat">
+          <div class="cat-ic">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <span class="cat-lbl">Especial</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IA RECOMENDACIONES -->
+    <div class="sec">
+      <div class="gap"></div>
+      <div class="ai-head">
+        <div style="display:flex;align-items:center;">
+          <div class="ai-badge"><div class="ai-dot"></div>Gemini IA</div>
+          <span class="ai-title">Para ti hoy</span>
+        </div>
+        <span class="see-all">Ver todo →</span>
+      </div>
+      <div class="ai-row">
+        <div class="ai-card">
+          <div class="ai-img" style="background:linear-gradient(155deg,#e8d5c0,#d4bba0);">☕<span class="ai-tag">Pediste el lunes</span></div>
+          <div class="ai-body">
+            <div class="ai-name">Latte Avellana</div>
+            <div class="ai-desc">Espresso · oat milk · sirope</div>
+            <div class="ai-ft"><span class="ai-price">$3.80</span></div>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-img" style="background:linear-gradient(155deg,#d8cfc0,#c8baa8);">🥐<span class="ai-tag">Maridaje perfecto</span></div>
+          <div class="ai-body">
+            <div class="ai-name">Croissant Praliné</div>
+            <div class="ai-desc">Mantequilla · crema praliné</div>
+            <div class="ai-ft"><span class="ai-price">$2.50</span></div>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-img" style="background:linear-gradient(155deg,#c8d0c4,#b8c4b0);">🍵<span class="ai-tag">Tarde perfecta</span></div>
+          <div class="ai-body">
+            <div class="ai-name">Matcha Latte</div>
+            <div class="ai-desc">Ceremonial · oat · agave</div>
+            <div class="ai-ft"><span class="ai-price">$4.20</span></div>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-img" style="background:linear-gradient(155deg,#e0c8c4,#ceb0ac);">🍰<span class="ai-tag">Favorito del mes</span></div>
+          <div class="ai-body">
+            <div class="ai-name">Tarta Rosa</div>
+            <div class="ai-desc">Frambuesa · chantilly</div>
+            <div class="ai-ft"><span class="ai-price">$3.20</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POPULAR -->
+    <div class="sec">
+      <div class="gap"></div>
+      <div class="sec-label">Popular ahora ☁️</div>
+      <div class="prod-list">
+        <div class="prod-card">
+          <div class="prod-em">☕</div>
+          <div class="prod-info">
+            <div class="prod-name">Espresso Doble</div>
+            <div class="prod-det">Origen único · Huila, Colombia</div>
+            <div class="prod-tags"><span class="tag tg">Single Origin</span><span class="tag tr">Más Pedido</span></div>
+          </div>
+          <div class="prod-r"><span class="prod-price">$2.80</span></div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-em">🧁</div>
+          <div class="prod-info">
+            <div class="prod-name">Cupcake Praliné</div>
+            <div class="prod-det">Cacao 70% · crema avellana</div>
+            <div class="prod-tags"><span class="tag tg">Sin Gluten</span></div>
+          </div>
+          <div class="prod-r"><span class="prod-price">$2.90</span></div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-em">🥤</div>
+          <div class="prod-info">
+            <div class="prod-name">Cold Brew Caramel</div>
+            <div class="prod-det">18h infusión · caramelo salado</div>
+            <div class="prod-tags"><span class="tag tr">Edición Limitada</span></div>
+          </div>
+          <div class="prod-r"><span class="prod-price">$4.50</span></div>
+        </div>
+      </div>
+      <div class="gap"></div>
+    </div>
+  </div>
+
+  <!-- FAB -->
+  <div class="fab-area">
+    <button class="fab">
+      <div class="fab-ic">✦</div>
+      Hablar con Gemini
+    </button>
+  </div>
+
+  <!-- TAB BAR -->
+  <nav class="tab-bar">
+    <div class="tab on">
+      <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Inicio</span>
+    </div>
+    <div class="tab">
+      <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span>Menú</span>
+    </div>
+    <div class="tab">
+      <div class="tab-wrap">
+        <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <div class="tab-dot"></div>
+      </div>
+      <span>Pedidos</span>
+    </div>
+
+  </nav>
+</div>
+</body>
+</html>
